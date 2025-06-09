@@ -10,7 +10,7 @@
 
 IMAGE_PREFIX   := farport
 INST_NAME      := node-builder
-IMAGE_VERSION  := 18.19.1
+IMAGE_VERSION  := 20.12.2
 
 IMAGE_NAME     := $(IMAGE_PREFIX)/$(INST_NAME):$(IMAGE_VERSION)
 

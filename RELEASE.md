@@ -1,5 +1,11 @@
 # farport/node-builder
 
+## 20.12.2 [2024-04-12]
+
+* node:20.12.2-alpine3.19
+* node:20.12.2-bookworm
+* node:20.12.2-buster
+
 ## 18.19.1 [2024-03-11]
 
 * node:18.19.1-alpine3.18
