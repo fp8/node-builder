@@ -10,7 +10,7 @@
 
 IMAGE_PREFIX   := farport
 INST_NAME      := node-builder
-IMAGE_VERSION  := 20.12.2
+IMAGE_VERSION  := 22.16.0
 
 IMAGE_NAME     := $(IMAGE_PREFIX)/$(INST_NAME):$(IMAGE_VERSION)
 
@@ -36,43 +36,42 @@ endif
 
 # ------------------
 # Build Docker Image
-.PHONY : build alpine buster
+.PHONY : build alpine bullseye
 
-alpine buster bookworm : init
+alpine bullseye bookworm : init
 	docker build --rm --platform linux/amd64 -f Dockerfile.$@ -t $(IMAGE_NAME)-$@ .
 	@echo "Docker image $(IMAGE_NAME)-$@ built"
 
-build : alpine buster bookworm
+build : alpine bullseye bookworm
 
 
 
 # ------------------
 # Push Docker Image
-.PHONY : push push-alpine push-buster push-bookworm
+.PHONY : push push-alpine push-bullseye push-bookworm
 
-push-alpine push-buster push-bookworm :
+push-alpine push-bullseye push-bookworm :
 	docker push $(IMAGE_NAME)-$(patsubst push-%,%,$@)
 
-push : push-alpine push-buster push-bookworm
+push : push-alpine push-bullseye push-bookworm
 
 
 
 # ------------------
 # Connect Docker Image
-.PHONY : connect-alpine connect-buster connect-bookworm
+.PHONY : connect-alpine connect-bullseye connect-bookworm
 
-connect-alpine connect-buster connect-bookworm :
+connect-alpine connect-bullseye connect-bookworm :
 	docker run --rm -it $(IMAGE_NAME)-$(patsubst connect-%,%,$@) /bin/sh
 
-push : connect-alpine connect-buster connect-bookworm
 
 
 
 # ------------------
 # Clean Docker Image
-.PHONE : clean clean-alpine clean-buster clean-bookworm
+.PHONE : clean clean-alpine clean-bullseye clean-bookworm
 
-clean-alpine clean-buster clean-bookworm :
+clean-alpine clean-bullseye clean-bookworm :
 	docker rmi $(IMAGE_NAME)-$(patsubst clean-%,%,$@)
 
-clean : clean-alpine clean-buster clean-bookworm
+clean : clean-alpine clean-bullseye clean-bookworm

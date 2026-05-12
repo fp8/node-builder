@@ -1,15 +1,20 @@
-FROM node:20.12.2-buster
+FROM node:22.16-bullseye
 
 LABEL maintainer="Marcos Lin <marcos.lin@farport.co>" \
-	"app.fp8.docker.version.node"="20.12.2" \
-	"app.fp8.docker.version.yarn"="1.22.19" \
-    "app.fp8.docker.version.npm"="10.5.0"
+	"app.fp8.docker.version.node"="22.16.0" \
+	"app.fp8.docker.version.yarn"="4.9.2" \
+    "app.fp8.docker.version.npm"="10.9.2"
 
 # Add the necessary file from host
 ADD bin/* /usr/local/bin/
 
 RUN apt-get update && apt-get install -y \
 	rsync python3 \
+    && corepack enable \
+    && echo "Y" | yarn set version berry \
+    && mkdir -p /var/cache/yarn \
+    && yarn config set enableGlobalCache true \
+    && yarn config set globalFolder /var/cache/yarn \
 	&& mkdir -p /root/.ssh \
     && ssh-keyscan gitlab.com > /root/.ssh/known_hosts \
     && ssh-keyscan github.com >> /root/.ssh/known_hosts \

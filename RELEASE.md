@@ -1,5 +1,12 @@
 # farport/node-builder
 
+## 22.16.0 [2024-04-12]
+
+* node:22.16.0-alpine3.22
+* node:22.16-bookworm
+* node:22.16-bullseye
+* Replaced buster (EOL on June 30th 2024) with bullseye
+
 ## 20.12.2 [2024-04-12]
 
 * node:20.12.2-alpine3.19
