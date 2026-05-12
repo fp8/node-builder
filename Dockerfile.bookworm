@@ -1,20 +1,29 @@
-FROM node:22.16-bookworm
+FROM dhi.io/node:24-debian12-dev
+
+ARG YARN_VERSION=4.14.1
+ARG PNPM_VERSION=11.1.1
 
 LABEL maintainer="Marcos Lin <marcos.lin@farport.co>" \
-	"app.fp8.docker.version.node"="22.16.0" \
-	"app.fp8.docker.version.yarn"="4.9.2" \
-    "app.fp8.docker.version.npm"="10.9.2"
+	"app.fp8.docker.version.node"="24.15.0" \
+	"app.fp8.docker.version.yarn"="${YARN_VERSION}" \
+    "app.fp8.docker.version.npm"="11.14.1" \
+    "app.fp8.docker.version.pnpm"="${PNPM_VERSION}"
+
+USER root
 
 # Add the necessary file from host
 ADD bin/* /usr/local/bin/
 
 RUN apt-get update && apt-get install -y \
-	rsync python3 \
+	rsync python3 openssh-client \
     && corepack enable \
-    && echo "Y" | yarn set version berry \
+    && corepack prepare yarn@${YARN_VERSION} --activate \
+    && corepack prepare pnpm@${PNPM_VERSION} --activate \
     && mkdir -p /var/cache/yarn \
-    && yarn config set enableGlobalCache true \
-    && yarn config set globalFolder /var/cache/yarn \
+    && yarn config set -H enableGlobalCache true \
+    && yarn config set -H globalFolder /var/cache/yarn \
+    && mkdir -p /var/cache/pnpm \
+    && pnpm config set store-dir /var/cache/pnpm \
     && mkdir -p /root/.ssh \
     && ssh-keyscan gitlab.com > /root/.ssh/known_hosts \
     && ssh-keyscan github.com >> /root/.ssh/known_hosts \
@@ -22,4 +31,4 @@ RUN apt-get update && apt-get install -y \
     && chmod 500 /root/.ssh \
     && mkdir /proj
 
-VOLUME [ "/var/cache/yarn" ]
+VOLUME [ "/var/cache/yarn", "/var/cache/pnpm" ]
